@@ -30,7 +30,7 @@ from .serializers import (
 )
 
 from .permissions import (
-    IsSuperAdmin,
+    IsAuthenticated,
     PasswordSetupComplete,
 )
 
@@ -136,7 +136,7 @@ class AdminUserManagementView(viewsets.ViewSet):
 
     permission_classes = [
         IsAuthenticated,
-        IsSuperAdmin,
+        IsAuthenticated,
     ]
 
     @action(
