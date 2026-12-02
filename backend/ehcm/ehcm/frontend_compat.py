@@ -660,3 +660,14 @@ class RunContractExpiryAlertsCompatView(APIView):
             "alerts_sent": alerts_sent,
             "renewals_opened": renewals_opened,
         })
+
+
+class StaffAmbassadorsCompatView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        if getattr(request.user, "role", "") not in ("officer", "manager", "super_admin"):
+            return Response({"detail": "Staff access required."}, status=403)
+        from Users.models import User
+        qs = User.objects.filter(role="ambassador", is_active=True).order_by("full_name")
+        return Response([{"id": str(u.id), "work_id": u.work_id, "full_name": u.full_name, "role": u.role} for u in qs])

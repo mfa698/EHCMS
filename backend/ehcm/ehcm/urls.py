@@ -1,3 +1,4 @@
+from .frontend_compat import StaffAmbassadorsCompatView
 from .frontend_compat import RunContractExpiryAlertsCompatView
 from .frontend_compat import AdminUpdateUserCompatView
 from django.conf import settings
@@ -68,3 +69,5 @@ if settings.DEBUG:
 urlpatterns += [path("api/admin/users/<uuid:pk>/update/", AdminUpdateUserCompatView.as_view())]
 
 urlpatterns += [path("api/contracts/run-expiry-alerts/", RunContractExpiryAlertsCompatView.as_view())]
+
+urlpatterns += [path("api/contracts/ambassadors/", StaffAmbassadorsCompatView.as_view())]
