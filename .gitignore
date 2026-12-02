@@ -24,3 +24,9 @@ media/
 .DS_Store
 Thumbs.db
 .pytest_cache/
+
+*.pyc
+ehcms_mainfrontend-/
+e-hcms-frontend/
+backend/ehcm/static/
+backend/ehcm/package-lock.json
