@@ -537,7 +537,7 @@ class AdminUpdateUserCompatView(APIView):
         return self.patch(request, pk)
 
     def patch(self, request, pk):
-        if getattr(request.user, "role", "") != "super_admin":
+        if getattr(request.user, "role", "") not in ("super_admin", "officer", "manager"):
             return Response({"detail": "Super Admin access required."}, status=403)
         from Users.models import User
         target = User.objects.filter(pk=pk).first()
